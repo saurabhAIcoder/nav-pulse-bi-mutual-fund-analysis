@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #060908;
+  --color-surface-midnight: #040706;
+  --color-surface-container-lowest: #080d0b;
+  --color-surface-container-low: #0c1411;
+  --color-surface-container: #101b17;
+  --color-surface-container-high: #162520;
+  --color-surface-container-highest: #1d3029;
+  --color-on-surface: #ecfdf5;
+  --color-on-surface-variant: #9ca3af;
+  --color-outline: #6b7280;
+  --color-outline-variant: #253830;
+  --color-primary: #34d399;
+  --color-teal: #2dd4bf;
+  --color-gold: #fbbf24;
+  --color-amber-accent: #f59e0b;
+  --color-error: #fb7185;
+
+  --font-outfit: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #060908;
+    color: #ecfdf5;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Cursor Active Mode (desktop fine pointer only) */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.fire-cursor-enabled,
+  body.fire-cursor-enabled * {
+    cursor: none !important;
+  }
+}
+
+/* Obsidian Emerald & Gold Ambient Backdrop */
+.fintech-ambient-bg {
+  background-color: #060908;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% -5%, rgba(16, 185, 129, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 8%, rgba(245, 158, 11, 0.09), transparent 60%),
+    radial-gradient(ellipse 45% 35% at 70% 95%, rgba(20, 184, 166, 0.07), transparent 65%),
+    linear-gradient(to bottom, #060908, #040605);
+}
+
+/* Glassmorphism Card with Emerald / Gold Neon Hover Border */
+.fintech-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(16, 27, 23, 0.74) 0%, rgba(8, 13, 11, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(167, 243, 208, 0.10);
+  box-shadow:
+    0 8px 32px rgba(2, 6, 4, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 220ms ease;
+}
+
+.fintech-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(52, 211, 153, 0.55) 0%,
+    rgba(45, 212, 191, 0.25) 35%,
+    rgba(251, 191, 36, 0.28) 68%,
+    rgba(245, 158, 11, 0.55) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fintech-card:hover {
+  border-color: rgba(52, 211, 153, 0.30);
+  box-shadow:
+    0 12px 36px rgba(2, 6, 4, 0.70),
+    0 0 22px rgba(16, 185, 129, 0.10),
+    0 0 18px rgba(245, 158, 11, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.fintech-card:hover::before {
+  opacity: 1;
+}
+
+/* Surface Panel (for slicers / toolbars) */
+.fintech-glass-panel {
+  background: linear-gradient(160deg, rgba(15, 25, 21, 0.80) 0%, rgba(8, 13, 11, 0.90) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 243, 208, 0.10);
+  box-shadow:
+    0 8px 28px rgba(2, 6, 4, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Flame Button Glow Animation */
+.btn-flame {
+  position: relative;
+  overflow: visible;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 200ms ease,
+    color 180ms ease;
+}
+
+.btn-flame::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(245, 158, 11, 0.42) 0%,
+    rgba(251, 191, 36, 0.18) 40%,
+    rgba(52, 211, 153, 0.22) 75%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 200ms ease, transform 220ms ease;
+  pointer-events: none;
+}
+
+.btn-flame:hover::after,
+.btn-flame:focus-visible::after {
+  opacity: 1;
+  animation: flameFlicker 1.3s ease-in-out infinite alternate;
+}
+
+.btn-flame:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow:
+    0 0 14px rgba(245, 158, 11, 0.22),
+    0 0 20px rgba(52, 211, 153, 0.14);
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(0.98) translateY(0px);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.03) translateY(-1px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.01) translateY(-0.5px);
+    opacity: 0.88;
+  }
+}
+
+/* Click Ripple Ring Animation */
+@keyframes clickRippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.cursor-click-ripple {
+  animation: clickRippleExpand 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .fintech-card,
+  .fintech-card::before,
+  .btn-flame,
+  .btn-flame::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbar for data tables */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(8, 13, 11, 0.75);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(45, 72, 61, 0.75);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #34d399;
+}

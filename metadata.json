@@ -1,0 +1,6 @@
+{
+  "name": "NAV Pulse BI - Mutual Fund Analysis",
+  "description": "Power BI Enterprise style Mutual Fund Analysis Dashboard with dynamic slicers, risk-return scatter plots, performance matrix, and institutional ledger.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
